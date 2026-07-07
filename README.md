@@ -45,11 +45,11 @@ cd ~/teurus-site && ./update-vm.sh
 ssh -i $env:USERPROFILE\.ssh\obsidian-sync teurus@158.160.43.33 'cd ~/teurus-site && ./update-vm.sh'
 ```
 
-HTTPS — через Caddy в `~/obsidian-livesync` (блок `teurus.online` → `127.0.0.1:8080`).
+HTTPS — через Caddy в `~/obsidian-livesync` (блок `teurus.online` → `host.docker.internal:8080`).
 
 ## Структура
 
 - `html/` — статика для nginx
 - `nginx/` — конфиг nginx
-- `docker-compose.yml` — отдельный стек на VM (порт 127.0.0.1:8080)
+- `docker-compose.yml` — отдельный стек на VM (порт 8080, снаружи закрыт security group)
 - `update-vm.sh` — `git pull` + `docker compose up -d` на сервере

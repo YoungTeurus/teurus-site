@@ -19,7 +19,7 @@ else
   cat >> "${CADDYFILE}" <<'EOF'
 
 teurus.online, www.teurus.online {
-    reverse_proxy 172.17.0.1:8080
+    reverse_proxy host.docker.internal:8080
 }
 EOF
   echo "Added teurus.online block to Caddyfile."
